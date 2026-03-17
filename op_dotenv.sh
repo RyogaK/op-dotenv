@@ -4,14 +4,13 @@
 # 1Password secret references (op://) via `op run`.
 #
 op_dotenv() {
-  local path=${1:-}
+  local path=
   local -a op_args=()
 
-  shift 2>/dev/null || true
   while [[ $# -gt 0 ]]; do
     case "$1" in
       --account) op_args+=(--account "$2"); shift 2 ;;
-      *) shift ;;
+      *) path=$1; shift ;;
     esac
   done
 
@@ -36,14 +35,13 @@ op_dotenv() {
 # 1Password secret references (op://) via `op run`, but only if it exists.
 #
 op_dotenv_if_exists() {
-  local path=${1:-}
+  local path=
   local -a op_args=()
 
-  shift 2>/dev/null || true
   while [[ $# -gt 0 ]]; do
     case "$1" in
       --account) op_args+=(--account "$2"); shift 2 ;;
-      *) shift ;;
+      *) path=$1; shift ;;
     esac
   done
 
